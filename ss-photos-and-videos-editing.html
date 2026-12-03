@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>SS Photos and Videos Editing | Sushant Singh</title>
+<style>
+:root{--gold:#d8b15e;--bg:#101010;--panel:#1b1b1b;--muted:#aaa}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f4ec;font-family:Arial,sans-serif}
+header{padding:20px 16px;text-align:center;background:linear-gradient(135deg,#080808,#282116);border-bottom:1px solid #594522}
+.logo{font-size:12px;letter-spacing:4px;color:var(--gold)}h1{margin:7px 0;font-size:clamp(19px,4.2vw,32px);color:var(--gold);letter-spacing:1px}.sub{font-size:12px;color:#ccc;letter-spacing:2px}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(270px,1fr);gap:16px}
+.panel{background:var(--panel);border:1px solid #35302a;border-radius:16px;padding:16px}
+.preview{min-height:340px;display:flex;align-items:center;justify-content:center;background:#090909;border:1px dashed #5b4b2e;border-radius:12px;overflow:hidden}
+canvas{max-width:100%;max-height:70vh;display:block}
+.placeholder{text-align:center;color:var(--muted);padding:30px}.placeholder strong{display:block;color:var(--gold);font-size:20px;margin-bottom:8px}
+.controls{display:grid;gap:13px}.control label{display:flex;justify-content:space-between;font-size:13px;margin-bottom:7px}.control input[type=range]{width:100%;accent-color:var(--gold)}
+button,.upload{border:1px solid #8b6b32;background:#262016;color:#f6e4b9;padding:11px 13px;border-radius:10px;font-weight:700;cursor:pointer;text-align:center}
+button:hover,.upload:hover{background:#3a2d18}.primary{background:var(--gold);color:#17120a;border-color:var(--gold)}.row{display:flex;flex-wrap:wrap;gap:8px}.row>*{flex:1}
+input[type=file]{display:none}.section-title{color:var(--gold);font-size:14px;margin:0 0 12px;letter-spacing:1px}
+select,input[type=text]{width:100%;padding:10px;border-radius:9px;background:#101010;color:white;border:1px solid #51432a}
+small{color:var(--muted);line-height:1.5}.wide{width:100%}
+footer{text-align:center;color:#888;font-size:12px;padding:16px}
+@media(max-width:760px){main{grid-template-columns:1fr;padding:10px}.preview{min-height:260px}.panel{padding:13px}}
+</style>
+</head>
+<body>
+<header><div class="logo">SUSHANT SINGH PRESENTS</div><h1>SS PHOTOS AND VIDEOS EDITING</h1><div class="sub">YOUR PHOTO • YOUR STYLE • YOUR STUDIO</div></header>
+<main>
+<section class="panel">
+  <h2 class="section-title">PHOTO PREVIEW</h2>
+  <div class="preview" id="preview"><div class="placeholder" id="placeholder"><strong>अपनी फोटो चुनें</strong>Upload Photo पर टैप करके शुरुआत करें</div><canvas id="canvas" hidden></canvas></div>
+  <div class="row" style="margin-top:12px">
+    <label class="upload" for="file">＋ Upload Photo</label><input id="file" type="file" accept="image/*">
+    <button id="reset">Reset</button><button id="download" class="primary">Download Photo</button>
+  </div>
+  <p><small>आपकी फोटो इसी डिवाइस पर एडिट होती है; इस शुरुआती वर्जन में फोटो सर्वर पर अपलोड नहीं होती।</small></p>
+</section>
+<aside class="panel">
+  <h2 class="section-title">EDITING TOOLS</h2>
+  <div class="controls">
+    <div class="control"><label>Brightness <span id="bv">100%</span></label><input id="brightness" type="range" min="0" max="200" value="100"></div>
+    <div class="control"><label>Contrast <span id="cv">100%</span></label><input id="contrast" type="range" min="0" max="200" value="100"></div>
+    <div class="control"><label>Saturation <span id="sv">100%</span></label><input id="saturation" type="range" min="0" max="200" value="100"></div>
+    <div class="control"><label>Grayscale <span id="gv">0%</span></label><input id="grayscale" type="range" min="0" max="100" value="0"></div>
+    <div class="control"><label>Warmth <span id="wv">0%</span></label><input id="warmth" type="range" min="0" max="100" value="0"></div>
+    <div><label class="section-title" for="preset">FILTER PRESETS</label><select id="preset"><option value="none">Original</option><option value="cinematic">Cinematic</option><option value="vivid">Vivid</option><option value="mono">Black & White</option><option value="vintage">Vintage</option></select></div>
+    <div><div class="section-title">ROTATE PHOTO</div><div class="row"><button id="left">↶ Left</button><button id="right">Right ↷</button></div></div>
+    <div><label class="section-title" for="caption">ADD NAME / TEXT</label><input id="caption" type="text" maxlength="50" placeholder="अपना नाम लिखें"></div>
+    <div><label class="section-title" for="textcolor">TEXT COLOR</label><select id="textcolor"><option value="#ffffff">White</option><option value="#d8b15e">Gold</option><option value="#111111">Black</option></select></div>
+    <button class="wide" id="applyText">Apply Text</button>
+  </div>
+</aside>
+</main>
+<footer>© 2026 SS Photos and Videos Editing • Made for Sushant Singh</footer>
+<script>
+const canvas=document.getElementById('canvas'),ctx=canvas.getContext('2d'),file=document.getElementById('file'),placeholder=document.getElementById('placeholder');
+let img=null,rotation=0,text='';
+const ids=['brightness','contrast','saturation','grayscale','warmth'];
+const defaults={brightness:100,contrast:100,saturation:100,grayscale:0,warmth:0};
+const presets={none:{},cinematic:{brightness:105,contrast:118,saturation:112,grayscale:0,warmth:12},vivid:{brightness:108,contrast:112,saturation:145,grayscale:0,warmth:5},mono:{brightness:105,contrast:120,saturation:0,grayscale:100,warmth:0},vintage:{brightness:108,contrast:90,saturation:75,grayscale:0,warmth:28}};
+function values(){return Object.fromEntries(ids.map(id=>[id,+document.getElementById(id).value]))}
+function draw(){
+ if(!img)return;
+ const v=values(),rot=((rotation%360)+360)%360,sw=img.naturalWidth,sh=img.naturalHeight;
+ const sideways=rot===90||rot===270;canvas.width=sideways?sh:sw;canvas.height=sideways?sw:sh;
+ ctx.save();ctx.translate(canvas.width/2,canvas.height/2);ctx.rotate(rotation*Math.PI/180);
+ ctx.filter=`brightness(${v.brightness}%) contrast(${v.contrast}%) saturate(${v.saturation}%) grayscale(${v.grayscale}%) sepia(${v.warmth}%)`;
+ ctx.drawImage(img,-sw/2,-sh/2);ctx.filter='none';
+ if(text){const size=Math.max(22,Math.round(canvas.width*.055));ctx.font=`bold ${size}px Arial`;ctx.textAlign='center';ctx.lineWidth=Math.max(3,size*.12);ctx.strokeStyle='rgba(0,0,0,.65)';ctx.fillStyle=document.getElementById('textcolor').value;ctx.strokeText(text,0,canvas.height*.38);ctx.fillText(text,0,canvas.height*.38)}
+ ctx.restore();canvas.hidden=false;placeholder.hidden=true;
+}
+file.addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('कृपया image file चुनें।');const url=URL.createObjectURL(f);const im=new Image();im.onload=()=>{img=im;rotation=0;text='';document.getElementById('caption').value='';resetControls();draw();URL.revokeObjectURL(url)};im.src=url});
+function resetControls(){ids.forEach(id=>{document.getElementById(id).value=defaults[id];document.getElementById(id+'v').textContent=defaults[id]+'%'});document.getElementById('preset').value='none'}
+ids.forEach(id=>document.getElementById(id).addEventListener('input',e=>{document.getElementById(id+'v').textContent=e.target.value+'%';document.getElementById('preset').value='none';draw()}));
+document.getElementById('preset').addEventListener('change',e=>{const p=presets[e.target.value];ids.forEach(id=>{const val=p[id]??defaults[id];document.getElementById(id).value=val;document.getElementById(id+'v').textContent=val+'%'});draw()});
+document.getElementById('left').onclick=()=>{if(img){rotation-=90;draw()}};
+document.getElementById('right').onclick=()=>{if(img){rotation+=90;draw()}};
+document.getElementById('applyText').onclick=()=>{text=document.getElementById('caption').value.trim();draw()};
+document.getElementById('textcolor').onchange=draw;
+document.getElementById('reset').onclick=()=>{if(!img)return;rotation=0;text='';document.getElementById('caption').value='';resetControls();draw()};
+document.getElementById('download').onclick=()=>{if(!img)return alert('पहले फोटो Upload करें।');const a=document.createElement('a');a.download='SS-Edited-Photo.png';a.href=canvas.toDataURL('image/png');a.click()};
+</script>
+</body></html>
