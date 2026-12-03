@@ -3,143 +3,121 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SS Editing Studio Pro</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SS Editing Studio Pro V3</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:0;background:#101014;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;padding:25px 12px;
- background:linear-gradient(120deg,#050505,#795900,#090909);
- border-bottom:2px solid #d9ae20;
-}
-header h1{color:#ffd700;font-size:30px;margin:5px}
+body{margin:0;background:#0b0b0e;color:white;font-family:Arial}
+header{text-align:center;padding:28px 10px;background:linear-gradient(120deg,#080808,#795600,#080808);border-bottom:2px solid gold}
+h1{color:#ffd700;margin:5px}
 header p{color:#eee}
-nav{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;padding:15px;
- background:#18181f;
-}
-button{
- border:0;border-radius:9px;padding:12px 17px;
- background:#d9ae20;color:#111;font-weight:bold;
- cursor:pointer;margin:4px;
-}
-button:hover{background:#ffe36a}
-.container{max-width:850px;margin:auto;padding:15px}
-.panel{
- background:#20202a;border:1px solid #393943;
- border-radius:18px;padding:20px;margin:18px 0;
-}
+nav{display:flex;justify-content:center;flex-wrap:wrap;background:#191919;padding:12px}
+button{background:linear-gradient(120deg,#f7d45a,#bd8b09);border:0;border-radius:9px;padding:12px;margin:5px;font-weight:bold;cursor:pointer}
+.panel{max-width:700px;width:94%;margin:20px auto;padding:18px;background:#1c1c24;border:1px solid #55451b;border-radius:16px}
 h2{color:#ffd700;text-align:center}
-h3{color:#e9c54d}
-input,select{
- max-width:100%;padding:10px;border-radius:7px;
- border:1px solid #777;margin:7px 0;
-}
-input[type=range]{width:100%;padding:0}
-input[type=file]{color:white;width:100%}
 label{display:block;margin-top:15px;color:#ddd}
-canvas{
- display:block;max-width:100%;height:auto;
- margin:15px auto;background:#111;
- border-radius:10px;
-}
-video{
- width:100%;max-height:400px;
- background:#000;border-radius:12px;
- margin-top:15px;
-}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.controls button{width:100%;margin:0}
-.value{color:#e9c54d}
-footer{
- text-align:center;padding:25px;color:#aaa;
-}
+input,select{width:100%;padding:11px;margin-top:7px;border-radius:8px}
+input[type=range]{padding:0;accent-color:gold}
+canvas{max-width:100%;height:auto;display:block;margin:15px auto;background:#080808;border-radius:10px}
+video{width:100%;margin-top:15px;background:black;border-radius:10px}
+.actions{display:flex;flex-wrap:wrap;justify-content:center}
+.actions button{flex:1;min-width:125px}
 .hidden{display:none}
-@media(max-width:500px){
- .controls{grid-template-columns:1fr}
- header h1{font-size:25px}
- .panel{padding:14px}
-}
+.status{text-align:center;color:#ffd700}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
 
 <header>
 <h1>SS EDITING STUDIO PRO</h1>
-<p>Professional Photo & Video Editing</p>
+<p>VERSION 3.0 | PHOTO & VIDEO EDITING</p>
 <p>Created by Sushant Singh</p>
 </header>
 
 <nav>
-<button onclick="showTab('photo')">📸 Photo Editor</button>
-<button onclick="showTab('video')">🎬 Video Editor</button>
+<button onclick="tab('photo')">📸 PHOTO EDITOR</button>
+<button onclick="tab('video')">🎬 VIDEO EDITOR</button>
 </nav>
 
-<main class="container">
-
-<section id="photo" class="panel">
+<section class="panel" id="photo">
 <h2>PHOTO EDITOR PRO</h2>
+<label>Upload Photo</label>
+<input type="file" id="file" accept="image/*">
 
-<label>Upload Your Photo</label>
-<input type="file" id="photoFile" accept="image/*">
-
-<canvas id="photoCanvas"></canvas>
+<canvas id="canvas"></canvas>
 
 <label>Brightness</label>
-<input type="range" id="brightness" min="0" max="200" value="100">
+<input type="range" id="bright" min="0" max="200" value="100">
 
 <label>Contrast</label>
 <input type="range" id="contrast" min="0" max="200" value="100">
 
 <label>Saturation</label>
-<input type="range" id="saturation" min="0" max="200" value="100">
+<input type="range" id="sat" min="0" max="200" value="100">
 
 <label>Blur</label>
 <input type="range" id="blur" min="0" max="10" value="0">
 
-<label>Photo Filter</label>
+<label>Professional Filters</label>
 <select id="filter">
 <option value="none">Original</option>
 <option value="grayscale(100%)">Black & White</option>
 <option value="sepia(100%)">Vintage</option>
 <option value="saturate(180%)">Vibrant</option>
 <option value="contrast(140%)">Cinematic</option>
-<option value="sepia(35%) saturate(130%)">Warm</option>
+<option value="sepia(30%) saturate(130%)">Warm</option>
+<option value="hue-rotate(35deg)">Cool</option>
 </select>
 
-<label>Add Text to Photo</label>
-<input type="text" id="photoText" placeholder="Enter your text">
-<label>Text Color</label>
-<input type="color" id="textColor" value="#ffd700">
+<label>Photo Background Color</label>
+<input type="color" id="bgcolor" value="#111111">
 
-<div class="controls">
-<button onclick="rotatePhoto()">↻ Rotate</button>
-<button onclick="flipPhoto()">⇋ Flip</button>
-<button onclick="resetPhoto()">Reset All</button>
-<button onclick="downloadPhoto()">⬇ Download HD Photo</button>
+<label>Text / Watermark</label>
+<input type="text" id="watermark" placeholder="SS PHOTO STUDIO">
+
+<label>Text Color</label>
+<input type="color" id="txtcolor" value="#ffd700">
+
+<label>Text Position</label>
+<select id="position">
+<option value="bottom">Bottom</option>
+<option value="top">Top</option>
+<option value="center">Center</option>
+</select>
+
+<label>Photo Shape / Crop Size</label>
+<select id="ratio">
+<option value="original">Original Size</option>
+<option value="square">1:1 Square</option>
+<option value="portrait">4:5 Portrait</option>
+<option value="reels">9:16 Reels</option>
+</select>
+
+<div class="actions">
+<button onclick="rotate()">↻ Rotate</button>
+<button onclick="flip()">⇄ Flip</button>
+<button onclick="reset()">Reset</button>
+<button onclick="download()">⬇ HD Download</button>
 </div>
+<p class="status" id="photoStatus">Upload a photo to start.</p>
 </section>
 
-<section id="video" class="panel hidden">
+<section class="panel hidden" id="video">
 <h2>VIDEO EDITOR PRO</h2>
 
-<label>Upload Your Video</label>
+<label>Upload Video</label>
 <input type="file" id="videoFile" accept="video/*">
 
-<video id="video" controls playsinline></video>
+<video id="player" controls playsinline></video>
 
-<label>Start Time (Seconds)</label>
-<input type="number" id="startTime" min="0" value="0" step="0.1">
+<label>Video Start (Seconds)</label>
+<input type="number" id="start" min="0" value="0" step="0.1">
 
-<label>End Time (Seconds)</label>
-<input type="number" id="endTime" min="0" value="10" step="0.1">
+<label>Video End (Seconds)</label>
+<input type="number" id="end" min="0" value="10" step="0.1">
 
-<label>Playback Speed</label>
+<label>Video Speed</label>
 <select id="speed">
 <option value="0.5">0.5x Slow</option>
 <option value="1" selected>1x Normal</option>
@@ -147,1417 +125,192 @@ footer{
 <option value="2">2x Fast</option>
 </select>
 
-<div class="controls">
-<button onclick="setStart()">Set Current as Start</button>
-<button onclick="setEnd()">Set Current as End</button>
-<button onclick="previewVideo()">Preview Trim</button>
-<button onclick="exportVideo()">Export Trimmed Video</button>
+<label>Volume</label>
+<input type="range" id="volume" min="0" max="1" step="0.1" value="1">
+
+<div class="actions">
+<button onclick="setStart()">Set Start</button>
+<button onclick="setEnd()">Set End</button>
+<button onclick="previewTrim()">Preview Trim</button>
 </div>
 
-<p id="videoStatus" class="value">
-Upload a video to start editing.
-</p>
+<p class="status" id="videoStatus">Upload a video to begin.</p>
+<p style="color:#aaa;font-size:13px">Trim preview is available. Downloading a trimmed video requires a supported video-export engine.</p>
 </section>
 
-</main>
-
 <footer>
-© 2026 SS Editing Studio Pro
-<br>Created by Sushant Singh
+SS EDITING STUDIO PRO V3.0
+<br>© 2026 Created by Sushant Singh
 </footer>
 
 <script>
-const canvas=document.getElementById("photoCanvas");
+const $=id=>document.getElementById(id);
+const canvas=$("canvas");
 const ctx=canvas.getContext("2d");
-const photoFile=document.getElementById("photoFile");
+const img=new Image();
+let loaded=false,angle=0,flipped=false;
 
-let img=new Image();
-let loaded=false;
-let rotation=0;
-let flip=false;
-
-photoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- const url=URL.createObjectURL(file);
- img.onload=()=>{
-  loaded=true;
-  rotation=0;
-  flip=false;
-  renderPhoto();
- };
- img.src=url;
-};
-
-function renderPhoto(){
+function draw(){
  if(!loaded)return;
 
- const w=img.naturalWidth;
- const h=img.naturalHeight;
- const sideways=Math.abs(rotation)%180===90;
+ let w=img.naturalWidth,h=img.naturalHeight;
+ let ratio=$("ratio").value;
 
+ if(ratio!=="original"){
+  let target=ratio==="square"?1:ratio==="portrait"?4/5:9/16;
+  let source=w/h;
+  if(source>target){
+   let nw=h*target;
+   let x=(w-nw)/2;
+   let temp=document.createElement("canvas");
+   temp.width=nw;temp.height=h;
+   temp.getContext("2d").drawImage(img,x,0,nw,h,0,0,nw,h);
+   drawSource(temp);
+   return;
+  }else{
+   let nh=w/target;
+   let y=(h-nh)/2;
+   let temp=document.createElement("canvas");
+   temp.width=w;temp.height=nh;
+   temp.getContext("2d").drawImage(img,0,y,w,nh,0,0,w,nh);
+   drawSource(temp);
+   return;
+  }
+ }
+ drawSource(img);
+}
+
+function drawSource(source){
+ let w=source.width,h=source.height;
+ let sideways=Math.abs(angle)%180===90;
  canvas.width=sideways?h:w;
  canvas.height=sideways?w:h;
 
  ctx.save();
  ctx.translate(canvas.width/2,canvas.height/2);
- ctx.rotate(rotation*Math.PI/180);
- ctx.scale(flip?-1:1,1);
+ ctx.rotate(angle*Math.PI/180);
+ ctx.scale(flipped?-1:1,1);
 
  ctx.filter=
- `brightness(${brightness.value}%) `+
- `contrast(${contrast.value}%) `+
- `saturate(${saturation.value}%) `+
- `blur(${blur.value}px) `+
- filter.value;
+ `brightness(${$("bright").value}%)
+ contrast(${$("contrast").value}%)
+ saturate(${$("sat").value}%)
+ blur(${$("blur").value}px)
+ ${$("filter").value}`;
 
- ctx.drawImage(img,-w/2,-h/2,w,h);
- ctx.restore();
+ ctx.drawImage(source,-w/2,-h/2,w,h);
  ctx.filter="none";
 
- const txt=photoText.value;
- if(txt){
-  const size=Math.max(20,canvas.width*0.055);
+ let text=$("watermark").value;
+ if(text){
+  let size=Math.max(22,canvas.width*.045);
   ctx.font=`bold ${size}px Arial`;
   ctx.textAlign="center";
-  ctx.textBaseline="bottom";
-  ctx.fillStyle=textColor.value;
+  ctx.fillStyle=$("txtcolor").value;
   ctx.shadowColor="#000";
   ctx.shadowBlur=5;
-  ctx.fillText(txt,canvas.width/2,canvas.height-25);
+  let y=$("position").value==="top"?size+15:
+        $("position").value==="center"?canvas.height/2:
+        canvas.height-size-15;
+  ctx.fillText(text,canvas.width/2,y);
   ctx.shadowBlur=0;
  }
+ ctx.restore();
 }
 
-["brightness","contrast","saturation","blur",
-"filter","photoText","textColor"].forEach(id=>{
- document.getElementById(id).addEventListener("input",renderPhoto);
-});
-
-function rotatePhoto(){
- if(!loaded)return alert("Upload a photo first.");
- rotation=(rotation+90)%360;
- renderPhoto();
-}
-
-function flipPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- flip=!flip;
- renderPhoto();
-}
-
-function resetPhoto(){
- brightness.value=100;
- contrast.value=100;
- saturation.value=100;
- blur.value=0;
- filter.value="none";
- photoText.value="";
- textColor.value="#ffd700";
- rotation=0;
- flip=false;
- renderPhoto();
-}
-
-function downloadPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- const a=document.createElement("a");
- a.download="SS-Studio-HD.png";
- a.href=canvas.toDataURL("image/png");
- a.click();
-}
-
-function showTab(tab){
- document.getElementById("photo").classList.toggle("hidden",tab!=="photo");
- document.getElementById("video").classList.toggle("hidden",tab!=="video");
-}
-
-const video=document.getElementById("video");
-const videoFile=document.getElementById("videoFile");
-const status=document.getElementById("videoStatus");
-
-videoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- video.src=URL.createObjectURL(file);
- video.onloadedmetadata=()=>{
-  startTime.value=0;
-  endTime.value=video.duration.toFixed(1);
-  status.textContent="Video ready for editing.";
- };
-};
-
-speed.onchange=()=>{
- video.playbackRate=Number(speed.value);
-};
-
-function setStart(){
- if(!video.src)return;
- startTime.value=video.currentTime.toFixed(1);
-}
-
-function setEnd(){
- if(!video.src)return;
- endTime.value=video.currentTime.toFixed(1);
-}
-
-function previewVideo(){
- if(!video.src)return alert("Upload a video first.");
- const s=Number(startTime.value);
- const e=Number(endTime.value);
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
- video.currentTime=s;
- video.play().catch(()=>{});
- status.textContent="Previewing selected video section.";
-}
-
-let recording=false;
-
-async function exportVideo(){
- if(!video.src)return alert("Upload a video first.");
- if(!window.MediaRecorder||!video.captureStream)
- return alert("Video export is not supported in this browser.");
-
- const s=Number(startTime.value);
- const e=Number(endTime.value);
-
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
-
- if(recording)return;
-
- try{
-  recording=true;
-  status.textContent="Preparing video export...";
-
-  video.pause();
-  video.currentTime=s;
-  video.playbackRate=Number(speed.value);
-
-  await new Promise(resolve=>{
-   video.onseeked=resolve;
-  });
-
-  const stream=video.captureStream();
-  const mime=[
-   "video/webm;codecs=vp9,opus",
-   "video/webm;codecs=vp8,opus",
-   "video/webm"
-  ].find(type=>MediaRecorder.isTypeSupported(type));
-
-  if(!mime)throw new Error("Video format not supported.");
-
-  const recorder=new MediaRecorder(stream,{mimeType:mime});
-  const chunks=[];
-
-  recorder.ondataavailable=event=>{
-   if(event.data.size)chunks.push(event.data);
-  };
-
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime});
-   const url=URL.createObjectURL(blob);
-   const a=document.createElement("a");
-   a.href=url;
-   a.download="SS-Studio-Edited-Video.webm";
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
-   stream.getTracks().forEach(t=>t.stop());
-   recording=false;
-   status.textContent="Video export completed!";
-  };
-
-  video.ontimeupdate=()=>{
-   if(video.currentTime>=e){
-    video.pause();
-    video.ontimeupdate=null;
-    if(recorder.state==="recording")recorder.stop();
-   }
-  };
-
-  recorder.start();
-  status.textContent="Exporting video... Please wait.";
-  await video.play();
-
- }catch(err){
-  recording=false;
-  status.textContent="Export failed: "+err.message;
-  alert("Export failed. Please try another browser.");
- }
-}
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SS Editing Studio Pro</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101014;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;padding:25px 12px;
- background:linear-gradient(120deg,#050505,#795900,#090909);
- border-bottom:2px solid #d9ae20;
-}
-header h1{color:#ffd700;font-size:30px;margin:5px}
-header p{color:#eee}
-nav{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;padding:15px;
- background:#18181f;
-}
-button{
- border:0;border-radius:9px;padding:12px 17px;
- background:#d9ae20;color:#111;font-weight:bold;
- cursor:pointer;margin:4px;
-}
-button:hover{background:#ffe36a}
-.container{max-width:850px;margin:auto;padding:15px}
-.panel{
- background:#20202a;border:1px solid #393943;
- border-radius:18px;padding:20px;margin:18px 0;
-}
-h2{color:#ffd700;text-align:center}
-h3{color:#e9c54d}
-input,select{
- max-width:100%;padding:10px;border-radius:7px;
- border:1px solid #777;margin:7px 0;
-}
-input[type=range]{width:100%;padding:0}
-input[type=file]{color:white;width:100%}
-label{display:block;margin-top:15px;color:#ddd}
-canvas{
- display:block;max-width:100%;height:auto;
- margin:15px auto;background:#111;
- border-radius:10px;
-}
-video{
- width:100%;max-height:400px;
- background:#000;border-radius:12px;
- margin-top:15px;
-}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.controls button{width:100%;margin:0}
-.value{color:#e9c54d}
-footer{
- text-align:center;padding:25px;color:#aaa;
-}
-.hidden{display:none}
-@media(max-width:500px){
- .controls{grid-template-columns:1fr}
- header h1{font-size:25px}
- .panel{padding:14px}
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>SS EDITING STUDIO PRO</h1>
-<p>Professional Photo & Video Editing</p>
-<p>Created by Sushant Singh</p>
-</header>
-
-<nav>
-<button onclick="showTab('photo')">📸 Photo Editor</button>
-<button onclick="showTab('video')">🎬 Video Editor</button>
-</nav>
-
-<main class="container">
-
-<section id="photo" class="panel">
-<h2>PHOTO EDITOR PRO</h2>
-
-<label>Upload Your Photo</label>
-<input type="file" id="photoFile" accept="image/*">
-
-<canvas id="photoCanvas"></canvas>
-
-<label>Brightness</label>
-<input type="range" id="brightness" min="0" max="200" value="100">
-
-<label>Contrast</label>
-<input type="range" id="contrast" min="0" max="200" value="100">
-
-<label>Saturation</label>
-<input type="range" id="saturation" min="0" max="200" value="100">
-
-<label>Blur</label>
-<input type="range" id="blur" min="0" max="10" value="0">
-
-<label>Photo Filter</label>
-<select id="filter">
-<option value="none">Original</option>
-<option value="grayscale(100%)">Black & White</option>
-<option value="sepia(100%)">Vintage</option>
-<option value="saturate(180%)">Vibrant</option>
-<option value="contrast(140%)">Cinematic</option>
-<option value="sepia(35%) saturate(130%)">Warm</option>
-</select>
-
-<label>Add Text to Photo</label>
-<input type="text" id="photoText" placeholder="Enter your text">
-<label>Text Color</label>
-<input type="color" id="textColor" value="#ffd700">
-
-<div class="controls">
-<button onclick="rotatePhoto()">↻ Rotate</button>
-<button onclick="flipPhoto()">⇋ Flip</button>
-<button onclick="resetPhoto()">Reset All</button>
-<button onclick="downloadPhoto()">⬇ Download HD Photo</button>
-</div>
-</section>
-
-<section id="video" class="panel hidden">
-<h2>VIDEO EDITOR PRO</h2>
-
-<label>Upload Your Video</label>
-<input type="file" id="videoFile" accept="video/*">
-
-<video id="video" controls playsinline></video>
-
-<label>Start Time (Seconds)</label>
-<input type="number" id="startTime" min="0" value="0" step="0.1">
-
-<label>End Time (Seconds)</label>
-<input type="number" id="endTime" min="0" value="10" step="0.1">
-
-<label>Playback Speed</label>
-<select id="speed">
-<option value="0.5">0.5x Slow</option>
-<option value="1" selected>1x Normal</option>
-<option value="1.5">1.5x Fast</option>
-<option value="2">2x Fast</option>
-</select>
-
-<div class="controls">
-<button onclick="setStart()">Set Current as Start</button>
-<button onclick="setEnd()">Set Current as End</button>
-<button onclick="previewVideo()">Preview Trim</button>
-<button onclick="exportVideo()">Export Trimmed Video</button>
-</div>
-
-<p id="videoStatus" class="value">
-Upload a video to start editing.
-</p>
-</section>
-
-</main>
-
-<footer>
-© 2026 SS Editing Studio Pro
-<br>Created by Sushant Singh
-</footer>
-
-<script>
-const canvas=document.getElementById("photoCanvas");
-const ctx=canvas.getContext("2d");
-const photoFile=document.getElementById("photoFile");
-
-let img=new Image();
-let loaded=false;
-let rotation=0;
-let flip=false;
-
-photoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- const url=URL.createObjectURL(file);
+$("file").onchange=e=>{
+ let f=e.target.files[0];
+ if(!f)return;
+ if(!f.type.startsWith("image/"))return alert("Choose an image.");
  img.onload=()=>{
-  loaded=true;
-  rotation=0;
-  flip=false;
-  renderPhoto();
+  loaded=true;angle=0;flipped=false;
+  draw();
+  $("photoStatus").textContent="Photo ready!";
  };
- img.src=url;
+ img.src=URL.createObjectURL(f);
 };
 
-function renderPhoto(){
- if(!loaded)return;
-
- const w=img.naturalWidth;
- const h=img.naturalHeight;
- const sideways=Math.abs(rotation)%180===90;
-
- canvas.width=sideways?h:w;
- canvas.height=sideways?w:h;
-
- ctx.save();
- ctx.translate(canvas.width/2,canvas.height/2);
- ctx.rotate(rotation*Math.PI/180);
- ctx.scale(flip?-1:1,1);
-
- ctx.filter=
- `brightness(${brightness.value}%) `+
- `contrast(${contrast.value}%) `+
- `saturate(${saturation.value}%) `+
- `blur(${blur.value}px) `+
- filter.value;
-
- ctx.drawImage(img,-w/2,-h/2,w,h);
- ctx.restore();
- ctx.filter="none";
-
- const txt=photoText.value;
- if(txt){
-  const size=Math.max(20,canvas.width*0.055);
-  ctx.font=`bold ${size}px Arial`;
-  ctx.textAlign="center";
-  ctx.textBaseline="bottom";
-  ctx.fillStyle=textColor.value;
-  ctx.shadowColor="#000";
-  ctx.shadowBlur=5;
-  ctx.fillText(txt,canvas.width/2,canvas.height-25);
-  ctx.shadowBlur=0;
- }
-}
-
-["brightness","contrast","saturation","blur",
-"filter","photoText","textColor"].forEach(id=>{
- document.getElementById(id).addEventListener("input",renderPhoto);
+["bright","contrast","sat","blur","filter","watermark",
+"txtcolor","position","ratio"].forEach(id=>{
+ $(id).addEventListener("input",draw);
 });
 
-function rotatePhoto(){
- if(!loaded)return alert("Upload a photo first.");
- rotation=(rotation+90)%360;
- renderPhoto();
+function rotate(){
+ if(!loaded)return alert("Upload photo first.");
+ angle=(angle+90)%360;draw();
 }
-
-function flipPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- flip=!flip;
- renderPhoto();
+function flip(){
+ if(!loaded)return alert("Upload photo first.");
+ flipped=!flipped;draw();
 }
-
-function resetPhoto(){
- brightness.value=100;
- contrast.value=100;
- saturation.value=100;
- blur.value=0;
- filter.value="none";
- photoText.value="";
- textColor.value="#ffd700";
- rotation=0;
- flip=false;
- renderPhoto();
+function reset(){
+ $("bright").value=100;
+ $("contrast").value=100;
+ $("sat").value=100;
+ $("blur").value=0;
+ $("filter").value="none";
+ $("watermark").value="";
+ $("txtcolor").value="#ffd700";
+ $("position").value="bottom";
+ $("ratio").value="original";
+ angle=0;flipped=false;draw();
 }
-
-function downloadPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- const a=document.createElement("a");
- a.download="SS-Studio-HD.png";
+function download(){
+ if(!loaded)return alert("Upload photo first.");
+ let a=document.createElement("a");
+ a.download="SS-Studio-V3.png";
  a.href=canvas.toDataURL("image/png");
  a.click();
+ $("photoStatus").textContent="Photo downloaded!";
 }
 
-function showTab(tab){
- document.getElementById("photo").classList.toggle("hidden",tab!=="photo");
- document.getElementById("video").classList.toggle("hidden",tab!=="video");
+function tab(which){
+ $("photo").classList.toggle("hidden",which!=="photo");
+ $("video").classList.toggle("hidden",which!=="video");
 }
 
-const video=document.getElementById("video");
-const videoFile=document.getElementById("videoFile");
-const status=document.getElementById("videoStatus");
-
-videoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- video.src=URL.createObjectURL(file);
- video.onloadedmetadata=()=>{
-  startTime.value=0;
-  endTime.value=video.duration.toFixed(1);
-  status.textContent="Video ready for editing.";
+const player=$("player");
+$("videoFile").onchange=e=>{
+ let f=e.target.files[0];
+ if(!f)return;
+ if(!f.type.startsWith("video/"))return alert("Choose a video.");
+ player.src=URL.createObjectURL(f);
+ player.onloadedmetadata=()=>{
+  $("start").value=0;
+  $("end").value=player.duration.toFixed(1);
+  $("videoStatus").textContent="Video ready!";
  };
 };
 
-speed.onchange=()=>{
- video.playbackRate=Number(speed.value);
-};
+$("speed").onchange=()=>player.playbackRate=Number($("speed").value);
+$("volume").oninput=()=>player.volume=Number($("volume").value);
 
 function setStart(){
- if(!video.src)return;
- startTime.value=video.currentTime.toFixed(1);
+ if(!player.src)return alert("Upload video first.");
+ $("start").value=player.currentTime.toFixed(1);
 }
-
 function setEnd(){
- if(!video.src)return;
- endTime.value=video.currentTime.toFixed(1);
+ if(!player.src)return alert("Upload video first.");
+ $("end").value=player.currentTime.toFixed(1);
 }
-
-function previewVideo(){
- if(!video.src)return alert("Upload a video first.");
- const s=Number(startTime.value);
- const e=Number(endTime.value);
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
- video.currentTime=s;
- video.play().catch(()=>{});
- status.textContent="Previewing selected video section.";
-}
-
-let recording=false;
-
-async function exportVideo(){
- if(!video.src)return alert("Upload a video first.");
- if(!window.MediaRecorder||!video.captureStream)
- return alert("Video export is not supported in this browser.");
-
- const s=Number(startTime.value);
- const e=Number(endTime.value);
-
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
-
- if(recording)return;
-
- try{
-  recording=true;
-  status.textContent="Preparing video export...";
-
-  video.pause();
-  video.currentTime=s;
-  video.playbackRate=Number(speed.value);
-
-  await new Promise(resolve=>{
-   video.onseeked=resolve;
-  });
-
-  const stream=video.captureStream();
-  const mime=[
-   "video/webm;codecs=vp9,opus",
-   "video/webm;codecs=vp8,opus",
-   "video/webm"
-  ].find(type=>MediaRecorder.isTypeSupported(type));
-
-  if(!mime)throw new Error("Video format not supported.");
-
-  const recorder=new MediaRecorder(stream,{mimeType:mime});
-  const chunks=[];
-
-  recorder.ondataavailable=event=>{
-   if(event.data.size)chunks.push(event.data);
-  };
-
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime});
-   const url=URL.createObjectURL(blob);
-   const a=document.createElement("a");
-   a.href=url;
-   a.download="SS-Studio-Edited-Video.webm";
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
-   stream.getTracks().forEach(t=>t.stop());
-   recording=false;
-   status.textContent="Video export completed!";
-  };
-
-  video.ontimeupdate=()=>{
-   if(video.currentTime>=e){
-    video.pause();
-    video.ontimeupdate=null;
-    if(recorder.state==="recording")recorder.stop();
+function previewTrim(){
+ if(!player.src)return alert("Upload video first.");
+ let s=Number($("start").value);
+ let e=Number($("end").value);
+ if(s<0||e<=s||e>player.duration)
+ return alert("Check start and end time.");
+ player.pause();
+ player.currentTime=s;
+ player.onseeked=()=>{
+  player.play().catch(()=>{});
+  player.ontimeupdate=()=>{
+   if(player.currentTime>=e){
+    player.pause();
+    player.ontimeupdate=null;
    }
   };
-
-  recorder.start();
-  status.textContent="Exporting video... Please wait.";
-  await video.play();
-
- }catch(err){
-  recording=false;
-  status.textContent="Export failed: "+err.message;
-  alert("Export failed. Please try another browser.");
- }
-}
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SS Editing Studio Pro</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101014;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;padding:25px 12px;
- background:linear-gradient(120deg,#050505,#795900,#090909);
- border-bottom:2px solid #d9ae20;
-}
-header h1{color:#ffd700;font-size:30px;margin:5px}
-header p{color:#eee}
-nav{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;padding:15px;
- background:#18181f;
-}
-button{
- border:0;border-radius:9px;padding:12px 17px;
- background:#d9ae20;color:#111;font-weight:bold;
- cursor:pointer;margin:4px;
-}
-button:hover{background:#ffe36a}
-.container{max-width:850px;margin:auto;padding:15px}
-.panel{
- background:#20202a;border:1px solid #393943;
- border-radius:18px;padding:20px;margin:18px 0;
-}
-h2{color:#ffd700;text-align:center}
-h3{color:#e9c54d}
-input,select{
- max-width:100%;padding:10px;border-radius:7px;
- border:1px solid #777;margin:7px 0;
-}
-input[type=range]{width:100%;padding:0}
-input[type=file]{color:white;width:100%}
-label{display:block;margin-top:15px;color:#ddd}
-canvas{
- display:block;max-width:100%;height:auto;
- margin:15px auto;background:#111;
- border-radius:10px;
-}
-video{
- width:100%;max-height:400px;
- background:#000;border-radius:12px;
- margin-top:15px;
-}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.controls button{width:100%;margin:0}
-.value{color:#e9c54d}
-footer{
- text-align:center;padding:25px;color:#aaa;
-}
-.hidden{display:none}
-@media(max-width:500px){
- .controls{grid-template-columns:1fr}
- header h1{font-size:25px}
- .panel{padding:14px}
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>SS EDITING STUDIO PRO</h1>
-<p>Professional Photo & Video Editing</p>
-<p>Created by Sushant Singh</p>
-</header>
-
-<nav>
-<button onclick="showTab('photo')">📸 Photo Editor</button>
-<button onclick="showTab('video')">🎬 Video Editor</button>
-</nav>
-
-<main class="container">
-
-<section id="photo" class="panel">
-<h2>PHOTO EDITOR PRO</h2>
-
-<label>Upload Your Photo</label>
-<input type="file" id="photoFile" accept="image/*">
-
-<canvas id="photoCanvas"></canvas>
-
-<label>Brightness</label>
-<input type="range" id="brightness" min="0" max="200" value="100">
-
-<label>Contrast</label>
-<input type="range" id="contrast" min="0" max="200" value="100">
-
-<label>Saturation</label>
-<input type="range" id="saturation" min="0" max="200" value="100">
-
-<label>Blur</label>
-<input type="range" id="blur" min="0" max="10" value="0">
-
-<label>Photo Filter</label>
-<select id="filter">
-<option value="none">Original</option>
-<option value="grayscale(100%)">Black & White</option>
-<option value="sepia(100%)">Vintage</option>
-<option value="saturate(180%)">Vibrant</option>
-<option value="contrast(140%)">Cinematic</option>
-<option value="sepia(35%) saturate(130%)">Warm</option>
-</select>
-
-<label>Add Text to Photo</label>
-<input type="text" id="photoText" placeholder="Enter your text">
-<label>Text Color</label>
-<input type="color" id="textColor" value="#ffd700">
-
-<div class="controls">
-<button onclick="rotatePhoto()">↻ Rotate</button>
-<button onclick="flipPhoto()">⇋ Flip</button>
-<button onclick="resetPhoto()">Reset All</button>
-<button onclick="downloadPhoto()">⬇ Download HD Photo</button>
-</div>
-</section>
-
-<section id="video" class="panel hidden">
-<h2>VIDEO EDITOR PRO</h2>
-
-<label>Upload Your Video</label>
-<input type="file" id="videoFile" accept="video/*">
-
-<video id="video" controls playsinline></video>
-
-<label>Start Time (Seconds)</label>
-<input type="number" id="startTime" min="0" value="0" step="0.1">
-
-<label>End Time (Seconds)</label>
-<input type="number" id="endTime" min="0" value="10" step="0.1">
-
-<label>Playback Speed</label>
-<select id="speed">
-<option value="0.5">0.5x Slow</option>
-<option value="1" selected>1x Normal</option>
-<option value="1.5">1.5x Fast</option>
-<option value="2">2x Fast</option>
-</select>
-
-<div class="controls">
-<button onclick="setStart()">Set Current as Start</button>
-<button onclick="setEnd()">Set Current as End</button>
-<button onclick="previewVideo()">Preview Trim</button>
-<button onclick="exportVideo()">Export Trimmed Video</button>
-</div>
-
-<p id="videoStatus" class="value">
-Upload a video to start editing.
-</p>
-</section>
-
-</main>
-
-<footer>
-© 2026 SS Editing Studio Pro
-<br>Created by Sushant Singh
-</footer>
-
-<script>
-const canvas=document.getElementById("photoCanvas");
-const ctx=canvas.getContext("2d");
-const photoFile=document.getElementById("photoFile");
-
-let img=new Image();
-let loaded=false;
-let rotation=0;
-let flip=false;
-
-photoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- const url=URL.createObjectURL(file);
- img.onload=()=>{
-  loaded=true;
-  rotation=0;
-  flip=false;
-  renderPhoto();
  };
- img.src=url;
-};
-
-function renderPhoto(){
- if(!loaded)return;
-
- const w=img.naturalWidth;
- const h=img.naturalHeight;
- const sideways=Math.abs(rotation)%180===90;
-
- canvas.width=sideways?h:w;
- canvas.height=sideways?w:h;
-
- ctx.save();
- ctx.translate(canvas.width/2,canvas.height/2);
- ctx.rotate(rotation*Math.PI/180);
- ctx.scale(flip?-1:1,1);
-
- ctx.filter=
- `brightness(${brightness.value}%) `+
- `contrast(${contrast.value}%) `+
- `saturate(${saturation.value}%) `+
- `blur(${blur.value}px) `+
- filter.value;
-
- ctx.drawImage(img,-w/2,-h/2,w,h);
- ctx.restore();
- ctx.filter="none";
-
- const txt=photoText.value;
- if(txt){
-  const size=Math.max(20,canvas.width*0.055);
-  ctx.font=`bold ${size}px Arial`;
-  ctx.textAlign="center";
-  ctx.textBaseline="bottom";
-  ctx.fillStyle=textColor.value;
-  ctx.shadowColor="#000";
-  ctx.shadowBlur=5;
-  ctx.fillText(txt,canvas.width/2,canvas.height-25);
-  ctx.shadowBlur=0;
- }
-}
-
-["brightness","contrast","saturation","blur",
-"filter","photoText","textColor"].forEach(id=>{
- document.getElementById(id).addEventListener("input",renderPhoto);
-});
-
-function rotatePhoto(){
- if(!loaded)return alert("Upload a photo first.");
- rotation=(rotation+90)%360;
- renderPhoto();
-}
-
-function flipPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- flip=!flip;
- renderPhoto();
-}
-
-function resetPhoto(){
- brightness.value=100;
- contrast.value=100;
- saturation.value=100;
- blur.value=0;
- filter.value="none";
- photoText.value="";
- textColor.value="#ffd700";
- rotation=0;
- flip=false;
- renderPhoto();
-}
-
-function downloadPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- const a=document.createElement("a");
- a.download="SS-Studio-HD.png";
- a.href=canvas.toDataURL("image/png");
- a.click();
-}
-
-function showTab(tab){
- document.getElementById("photo").classList.toggle("hidden",tab!=="photo");
- document.getElementById("video").classList.toggle("hidden",tab!=="video");
-}
-
-const video=document.getElementById("video");
-const videoFile=document.getElementById("videoFile");
-const status=document.getElementById("videoStatus");
-
-videoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- video.src=URL.createObjectURL(file);
- video.onloadedmetadata=()=>{
-  startTime.value=0;
-  endTime.value=video.duration.toFixed(1);
-  status.textContent="Video ready for editing.";
- };
-};
-
-speed.onchange=()=>{
- video.playbackRate=Number(speed.value);
-};
-
-function setStart(){
- if(!video.src)return;
- startTime.value=video.currentTime.toFixed(1);
-}
-
-function setEnd(){
- if(!video.src)return;
- endTime.value=video.currentTime.toFixed(1);
-}
-
-function previewVideo(){
- if(!video.src)return alert("Upload a video first.");
- const s=Number(startTime.value);
- const e=Number(endTime.value);
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
- video.currentTime=s;
- video.play().catch(()=>{});
- status.textContent="Previewing selected video section.";
-}
-
-let recording=false;
-
-async function exportVideo(){
- if(!video.src)return alert("Upload a video first.");
- if(!window.MediaRecorder||!video.captureStream)
- return alert("Video export is not supported in this browser.");
-
- const s=Number(startTime.value);
- const e=Number(endTime.value);
-
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
-
- if(recording)return;
-
- try{
-  recording=true;
-  status.textContent="Preparing video export...";
-
-  video.pause();
-  video.currentTime=s;
-  video.playbackRate=Number(speed.value);
-
-  await new Promise(resolve=>{
-   video.onseeked=resolve;
-  });
-
-  const stream=video.captureStream();
-  const mime=[
-   "video/webm;codecs=vp9,opus",
-   "video/webm;codecs=vp8,opus",
-   "video/webm"
-  ].find(type=>MediaRecorder.isTypeSupported(type));
-
-  if(!mime)throw new Error("Video format not supported.");
-
-  const recorder=new MediaRecorder(stream,{mimeType:mime});
-  const chunks=[];
-
-  recorder.ondataavailable=event=>{
-   if(event.data.size)chunks.push(event.data);
-  };
-
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime});
-   const url=URL.createObjectURL(blob);
-   const a=document.createElement("a");
-   a.href=url;
-   a.download="SS-Studio-Edited-Video.webm";
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
-   stream.getTracks().forEach(t=>t.stop());
-   recording=false;
-   status.textContent="Video export completed!";
-  };
-
-  video.ontimeupdate=()=>{
-   if(video.currentTime>=e){
-    video.pause();
-    video.ontimeupdate=null;
-    if(recorder.state==="recording")recorder.stop();
-   }
-  };
-
-  recorder.start();
-  status.textContent="Exporting video... Please wait.";
-  await video.play();
-
- }catch(err){
-  recording=false;
-  status.textContent="Export failed: "+err.message;
-  alert("Export failed. Please try another browser.");
- }
-}
-</script>
-</body>
-</html>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SS Editing Studio Pro</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#101014;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- text-align:center;padding:25px 12px;
- background:linear-gradient(120deg,#050505,#795900,#090909);
- border-bottom:2px solid #d9ae20;
-}
-header h1{color:#ffd700;font-size:30px;margin:5px}
-header p{color:#eee}
-nav{
- display:flex;justify-content:center;gap:10px;
- flex-wrap:wrap;padding:15px;
- background:#18181f;
-}
-button{
- border:0;border-radius:9px;padding:12px 17px;
- background:#d9ae20;color:#111;font-weight:bold;
- cursor:pointer;margin:4px;
-}
-button:hover{background:#ffe36a}
-.container{max-width:850px;margin:auto;padding:15px}
-.panel{
- background:#20202a;border:1px solid #393943;
- border-radius:18px;padding:20px;margin:18px 0;
-}
-h2{color:#ffd700;text-align:center}
-h3{color:#e9c54d}
-input,select{
- max-width:100%;padding:10px;border-radius:7px;
- border:1px solid #777;margin:7px 0;
-}
-input[type=range]{width:100%;padding:0}
-input[type=file]{color:white;width:100%}
-label{display:block;margin-top:15px;color:#ddd}
-canvas{
- display:block;max-width:100%;height:auto;
- margin:15px auto;background:#111;
- border-radius:10px;
-}
-video{
- width:100%;max-height:400px;
- background:#000;border-radius:12px;
- margin-top:15px;
-}
-.controls{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.controls button{width:100%;margin:0}
-.value{color:#e9c54d}
-footer{
- text-align:center;padding:25px;color:#aaa;
-}
-.hidden{display:none}
-@media(max-width:500px){
- .controls{grid-template-columns:1fr}
- header h1{font-size:25px}
- .panel{padding:14px}
-}
-</style>
-</head>
-<body>
-
-<header>
-<h1>SS EDITING STUDIO PRO</h1>
-<p>Professional Photo & Video Editing</p>
-<p>Created by Sushant Singh</p>
-</header>
-
-<nav>
-<button onclick="showTab('photo')">📸 Photo Editor</button>
-<button onclick="showTab('video')">🎬 Video Editor</button>
-</nav>
-
-<main class="container">
-
-<section id="photo" class="panel">
-<h2>PHOTO EDITOR PRO</h2>
-
-<label>Upload Your Photo</label>
-<input type="file" id="photoFile" accept="image/*">
-
-<canvas id="photoCanvas"></canvas>
-
-<label>Brightness</label>
-<input type="range" id="brightness" min="0" max="200" value="100">
-
-<label>Contrast</label>
-<input type="range" id="contrast" min="0" max="200" value="100">
-
-<label>Saturation</label>
-<input type="range" id="saturation" min="0" max="200" value="100">
-
-<label>Blur</label>
-<input type="range" id="blur" min="0" max="10" value="0">
-
-<label>Photo Filter</label>
-<select id="filter">
-<option value="none">Original</option>
-<option value="grayscale(100%)">Black & White</option>
-<option value="sepia(100%)">Vintage</option>
-<option value="saturate(180%)">Vibrant</option>
-<option value="contrast(140%)">Cinematic</option>
-<option value="sepia(35%) saturate(130%)">Warm</option>
-</select>
-
-<label>Add Text to Photo</label>
-<input type="text" id="photoText" placeholder="Enter your text">
-<label>Text Color</label>
-<input type="color" id="textColor" value="#ffd700">
-
-<div class="controls">
-<button onclick="rotatePhoto()">↻ Rotate</button>
-<button onclick="flipPhoto()">⇋ Flip</button>
-<button onclick="resetPhoto()">Reset All</button>
-<button onclick="downloadPhoto()">⬇ Download HD Photo</button>
-</div>
-</section>
-
-<section id="video" class="panel hidden">
-<h2>VIDEO EDITOR PRO</h2>
-
-<label>Upload Your Video</label>
-<input type="file" id="videoFile" accept="video/*">
-
-<video id="video" controls playsinline></video>
-
-<label>Start Time (Seconds)</label>
-<input type="number" id="startTime" min="0" value="0" step="0.1">
-
-<label>End Time (Seconds)</label>
-<input type="number" id="endTime" min="0" value="10" step="0.1">
-
-<label>Playback Speed</label>
-<select id="speed">
-<option value="0.5">0.5x Slow</option>
-<option value="1" selected>1x Normal</option>
-<option value="1.5">1.5x Fast</option>
-<option value="2">2x Fast</option>
-</select>
-
-<div class="controls">
-<button onclick="setStart()">Set Current as Start</button>
-<button onclick="setEnd()">Set Current as End</button>
-<button onclick="previewVideo()">Preview Trim</button>
-<button onclick="exportVideo()">Export Trimmed Video</button>
-</div>
-
-<p id="videoStatus" class="value">
-Upload a video to start editing.
-</p>
-</section>
-
-</main>
-
-<footer>
-© 2026 SS Editing Studio Pro
-<br>Created by Sushant Singh
-</footer>
-
-<script>
-const canvas=document.getElementById("photoCanvas");
-const ctx=canvas.getContext("2d");
-const photoFile=document.getElementById("photoFile");
-
-let img=new Image();
-let loaded=false;
-let rotation=0;
-let flip=false;
-
-photoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- const url=URL.createObjectURL(file);
- img.onload=()=>{
-  loaded=true;
-  rotation=0;
-  flip=false;
-  renderPhoto();
- };
- img.src=url;
-};
-
-function renderPhoto(){
- if(!loaded)return;
-
- const w=img.naturalWidth;
- const h=img.naturalHeight;
- const sideways=Math.abs(rotation)%180===90;
-
- canvas.width=sideways?h:w;
- canvas.height=sideways?w:h;
-
- ctx.save();
- ctx.translate(canvas.width/2,canvas.height/2);
- ctx.rotate(rotation*Math.PI/180);
- ctx.scale(flip?-1:1,1);
-
- ctx.filter=
- `brightness(${brightness.value}%) `+
- `contrast(${contrast.value}%) `+
- `saturate(${saturation.value}%) `+
- `blur(${blur.value}px) `+
- filter.value;
-
- ctx.drawImage(img,-w/2,-h/2,w,h);
- ctx.restore();
- ctx.filter="none";
-
- const txt=photoText.value;
- if(txt){
-  const size=Math.max(20,canvas.width*0.055);
-  ctx.font=`bold ${size}px Arial`;
-  ctx.textAlign="center";
-  ctx.textBaseline="bottom";
-  ctx.fillStyle=textColor.value;
-  ctx.shadowColor="#000";
-  ctx.shadowBlur=5;
-  ctx.fillText(txt,canvas.width/2,canvas.height-25);
-  ctx.shadowBlur=0;
- }
-}
-
-["brightness","contrast","saturation","blur",
-"filter","photoText","textColor"].forEach(id=>{
- document.getElementById(id).addEventListener("input",renderPhoto);
-});
-
-function rotatePhoto(){
- if(!loaded)return alert("Upload a photo first.");
- rotation=(rotation+90)%360;
- renderPhoto();
-}
-
-function flipPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- flip=!flip;
- renderPhoto();
-}
-
-function resetPhoto(){
- brightness.value=100;
- contrast.value=100;
- saturation.value=100;
- blur.value=0;
- filter.value="none";
- photoText.value="";
- textColor.value="#ffd700";
- rotation=0;
- flip=false;
- renderPhoto();
-}
-
-function downloadPhoto(){
- if(!loaded)return alert("Upload a photo first.");
- const a=document.createElement("a");
- a.download="SS-Studio-HD.png";
- a.href=canvas.toDataURL("image/png");
- a.click();
-}
-
-function showTab(tab){
- document.getElementById("photo").classList.toggle("hidden",tab!=="photo");
- document.getElementById("video").classList.toggle("hidden",tab!=="video");
-}
-
-const video=document.getElementById("video");
-const videoFile=document.getElementById("videoFile");
-const status=document.getElementById("videoStatus");
-
-videoFile.onchange=function(){
- const file=this.files[0];
- if(!file)return;
- video.src=URL.createObjectURL(file);
- video.onloadedmetadata=()=>{
-  startTime.value=0;
-  endTime.value=video.duration.toFixed(1);
-  status.textContent="Video ready for editing.";
- };
-};
-
-speed.onchange=()=>{
- video.playbackRate=Number(speed.value);
-};
-
-function setStart(){
- if(!video.src)return;
- startTime.value=video.currentTime.toFixed(1);
-}
-
-function setEnd(){
- if(!video.src)return;
- endTime.value=video.currentTime.toFixed(1);
-}
-
-function previewVideo(){
- if(!video.src)return alert("Upload a video first.");
- const s=Number(startTime.value);
- const e=Number(endTime.value);
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
- video.currentTime=s;
- video.play().catch(()=>{});
- status.textContent="Previewing selected video section.";
-}
-
-let recording=false;
-
-async function exportVideo(){
- if(!video.src)return alert("Upload a video first.");
- if(!window.MediaRecorder||!video.captureStream)
- return alert("Video export is not supported in this browser.");
-
- const s=Number(startTime.value);
- const e=Number(endTime.value);
-
- if(s<0||e<=s||e>video.duration)
- return alert("Please check start and end times.");
-
- if(recording)return;
-
- try{
-  recording=true;
-  status.textContent="Preparing video export...";
-
-  video.pause();
-  video.currentTime=s;
-  video.playbackRate=Number(speed.value);
-
-  await new Promise(resolve=>{
-   video.onseeked=resolve;
-  });
-
-  const stream=video.captureStream();
-  const mime=[
-   "video/webm;codecs=vp9,opus",
-   "video/webm;codecs=vp8,opus",
-   "video/webm"
-  ].find(type=>MediaRecorder.isTypeSupported(type));
-
-  if(!mime)throw new Error("Video format not supported.");
-
-  const recorder=new MediaRecorder(stream,{mimeType:mime});
-  const chunks=[];
-
-  recorder.ondataavailable=event=>{
-   if(event.data.size)chunks.push(event.data);
-  };
-
-  recorder.onstop=()=>{
-   const blob=new Blob(chunks,{type:mime});
-   const url=URL.createObjectURL(blob);
-   const a=document.createElement("a");
-   a.href=url;
-   a.download="SS-Studio-Edited-Video.webm";
-   a.click();
-   setTimeout(()=>URL.revokeObjectURL(url),60000);
-   stream.getTracks().forEach(t=>t.stop());
-   recording=false;
-   status.textContent="Video export completed!";
-  };
-
-  video.ontimeupdate=()=>{
-   if(video.currentTime>=e){
-    video.pause();
-    video.ontimeupdate=null;
-    if(recorder.state==="recording")recorder.stop();
-   }
-  };
-
-  recorder.start();
-  status.textContent="Exporting video... Please wait.";
-  await video.play();
-
- }catch(err){
-  recording=false;
-  status.textContent="Export failed: "+err.message;
-  alert("Export failed. Please try another browser.");
- }
+ $("videoStatus").textContent="Trim preview playing.";
 }
 </script>
 </body>
